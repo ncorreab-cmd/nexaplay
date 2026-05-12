@@ -1,0 +1,594 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .nx { 
+    font-family: 'Barlow', sans-serif; 
+    background: #050d1a; 
+    color: #e8eef5; 
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .nx-section { padding: 64px 24px; max-width: 860px; margin: 0 auto; }
+
+  /* HERO */
+  .nx-hero {
+    background: linear-gradient(160deg, #071428 0%, #0a1e3a 60%, #071428 100%);
+    border-bottom: 1px solid #1a3a6e;
+    padding: 72px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .nx-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(0,140,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .nx-tag {
+    display: inline-block;
+    background: rgba(0,140,255,0.12);
+    border: 1px solid rgba(0,140,255,0.35);
+    color: #4db8ff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .nx-h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(34px, 6vw, 54px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .nx-h1 span { color: #7ed321; }
+  .nx-sub {
+    font-size: 16px;
+    color: #8aa4c2;
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 0 auto 36px;
+  }
+  .nx-cta-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #7ed321 0%, #5aaa00 100%);
+    color: #071428;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 40px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .nx-cta-note {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #4a6a8a;
+    letter-spacing: 0.3px;
+  }
+  .nx-price-highlight {
+    color: #7ed321;
+    font-weight: 600;
+  }
+
+  /* DIVIDER */
+  .nx-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #1a3a6e, transparent);
+    margin: 0;
+  }
+
+  /* PROBLEM */
+  .nx-problem-intro {
+    text-align: center;
+    padding: 56px 24px 0;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .nx-overline {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4db8ff;
+    margin-bottom: 14px;
+  }
+  .nx-h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(26px, 4.5vw, 38px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .nx-h2 span { color: #7ed321; }
+  .nx-body {
+    font-size: 15px;
+    color: #8aa4c2;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  /* FEAR CARDS */
+  .nx-fears {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    padding: 32px 24px 56px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .nx-fear-card {
+    background: #071428;
+    border: 1px solid #1a3a6e;
+    border-left: 3px solid #1a60c8;
+    border-radius: 6px;
+    padding: 20px 18px;
+  }
+  .nx-fear-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #4db8ff;
+    margin-bottom: 8px;
+  }
+  .nx-fear-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #d0dcea;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .nx-fear-body {
+    font-size: 13px;
+    color: #5a7899;
+    line-height: 1.6;
+  }
+
+  /* SOLUTION */
+  .nx-solution {
+    background: #071428;
+    border-top: 1px solid #1a3a6e;
+    border-bottom: 1px solid #1a3a6e;
+  }
+  .nx-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .nx-pillar {
+    padding: 32px 24px;
+    border-right: 1px solid #1a3a6e;
+    text-align: center;
+  }
+  .nx-pillar:last-child { border-right: none; }
+  .nx-pillar-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .nx-pillar-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: #7ed321;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .nx-pillar-label {
+    font-size: 11px;
+    color: #4a6a8a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* PROCESS */
+  .nx-steps {
+    padding: 56px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .nx-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+    align-items: start;
+  }
+  .nx-step:last-child { margin-bottom: 0; }
+  .nx-step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0,140,255,0.1);
+    border: 1px solid rgba(0,140,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #4db8ff;
+    flex-shrink: 0;
+  }
+  .nx-step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #d0dcea;
+    margin-bottom: 6px;
+  }
+  .nx-step-body {
+    font-size: 14px;
+    color: #5a7899;
+    line-height: 1.65;
+  }
+  .nx-step-badge {
+    display: inline-block;
+    background: rgba(126,211,33,0.1);
+    border: 1px solid rgba(126,211,33,0.3);
+    color: #7ed321;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  /* TESTIMONIALS */
+  .nx-testimonials {
+    background: #071428;
+    border-top: 1px solid #1a3a6e;
+    padding: 56px 24px;
+  }
+  .nx-testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    max-width: 860px;
+    margin: 32px auto 0;
+  }
+  .nx-testi {
+    background: #050d1a;
+    border: 1px solid #1a3a6e;
+    border-radius: 8px;
+    padding: 24px 20px;
+  }
+  .nx-testi-quote {
+    font-size: 14px;
+    color: #8aa4c2;
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .nx-testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nx-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0,140,255,0.15);
+    border: 1px solid rgba(0,140,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4db8ff;
+    flex-shrink: 0;
+  }
+  .nx-testi-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d0dcea;
+  }
+  .nx-testi-role {
+    font-size: 11px;
+    color: #4a6a8a;
+  }
+  .nx-testi-result {
+    display: inline-block;
+    background: rgba(126,211,33,0.08);
+    border: 1px solid rgba(126,211,33,0.2);
+    color: #7ed321;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* EXCLUSIVITY */
+  .nx-exclusive {
+    padding: 56px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .nx-exclusive-box {
+    background: #071428;
+    border: 1px solid #1a3a6e;
+    border-top: 3px solid #7ed321;
+    border-radius: 8px;
+    padding: 40px 32px;
+    margin-top: 32px;
+  }
+  .nx-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    color: #7ed321;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .nx-price-label {
+    font-size: 12px;
+    color: #4a6a8a;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .nx-included {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 32px;
+  }
+  .nx-included li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #8aa4c2;
+    padding: 8px 0;
+    border-bottom: 1px solid #0e2040;
+  }
+  .nx-included li:last-child { border-bottom: none; }
+  .nx-check {
+    color: #7ed321;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .nx-not-for {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid #0e2040;
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: #4a6a8a;
+    font-style: italic;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+  .nx-not-for strong { color: #8aa4c2; font-style: normal; }
+
+  /* FOOTER CTA */
+  .nx-footer-cta {
+    background: linear-gradient(160deg, #0a1e3a 0%, #071428 100%);
+    border-top: 1px solid #1a3a6e;
+    text-align: center;
+    padding: 64px 24px;
+  }
+  .nx-footer-cta .nx-h2 { margin-bottom: 16px; }
+
+  /* MOBILE */
+  @media (max-width: 540px) {
+    .nx-pillars { grid-template-columns: repeat(2, 1fr); }
+    .nx-pillar { border-right: none; border-bottom: 1px solid #1a3a6e; }
+    .nx-pillar:nth-child(even) { border-left: 1px solid #1a3a6e; }
+    .nx-pillar:last-child { border-bottom: none; }
+  }
+</style>
+
+<div class="nx">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Nexaplay International Student-Athlete Program — Landing Page</h2>
+
+  <!-- HERO -->
+  <div class="nx-hero">
+    <div class="nx-tag">International Student-Athlete Program</div>
+    <h1 class="nx-h1">Tu hijo tiene el talento.<br><span>¿Tiene el futuro que merece?</span></h1>
+    <p class="nx-sub">Nexaplay conecta a los mejores atletas latinoamericanos con universidades de élite en Florida — asegurando beca, educación y carrera profesional, sin importar lo que pase en la cancha.</p>
+    <button class="nx-cta-primary" onclick="sendPrompt('Quiero saber más sobre la entrevista de calificación Nexaplay')">Solicitar entrevista de calificación</button>
+    <p class="nx-cta-note">Inversión inicial de <span class="nx-price-highlight">USD 50</span> · Solo aceptamos candidatos que califican · Cupos muy limitados</p>
+  </div>
+
+  <div class="nx-divider"></div>
+
+  <!-- STATS BAR -->
+  <div class="nx-solution">
+    <div class="nx-pillars">
+      <div class="nx-pillar">
+        <span class="nx-pillar-num">93%</span>
+        <span class="nx-pillar-label">Admisión universitaria</span>
+      </div>
+      <div class="nx-pillar">
+        <span class="nx-pillar-num">$40K+</span>
+        <span class="nx-pillar-label">Valor promedio de beca</span>
+      </div>
+      <div class="nx-pillar">
+        <span class="nx-pillar-num">100%</span>
+        <span class="nx-pillar-label">Acompañamiento familiar</span>
+      </div>
+      <div class="nx-pillar">
+        <span class="nx-pillar-num">FL</span>
+        <span class="nx-pillar-label">Epicentro del reclutamiento NCAA</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nx-divider"></div>
+
+  <!-- PROBLEM -->
+  <div class="nx-problem-intro">
+    <p class="nx-overline">El problema real</p>
+    <h2 class="nx-h2">Sabes que tu hijo <span>puede más</span>.<br>El sistema local ya no es suficiente.</h2>
+    <p class="nx-body">Un padre como tú no teme la falta de recursos. Temes algo peor: que todo ese talento se desperdicie. Que se quede en un ambiente pequeño, rodeado de personas sin su mismo nivel, sin una salida clara si el deporte no llega a ser profesional.</p>
+    <p class="nx-body">Esos miedos son válidos. Y son exactamente lo que Nexaplay existe para eliminar.</p>
+  </div>
+
+  <div class="nx-fears">
+    <div class="nx-fear-card">
+      <div class="nx-fear-label">Miedo 1</div>
+      <div class="nx-fear-title">"¿Y si no llega al profesionalismo?"</div>
+      <div class="nx-fear-body">Nexaplay es el puente hacia una beca universitaria de élite. El deporte es el vehículo. El título universitario es el seguro.</div>
+    </div>
+    <div class="nx-fear-card">
+      <div class="nx-fear-label">Miedo 2</div>
+      <div class="nx-fear-title">"¿Con quién se va a rodear?"</div>
+      <div class="nx-fear-body">Un ecosistema cerrado de estudiantes-atletas de élite, bajo supervisión de mentores profesionales. Cero entornos no controlados.</div>
+    </div>
+    <div class="nx-fear-card">
+      <div class="nx-fear-label">Miedo 3</div>
+      <div class="nx-fear-title">"El nivel aquí ya le quedó pequeño"</div>
+      <div class="nx-fear-body">Florida es el epicentro del reclutamiento NCAA. Tu hijo compite y es visto por los scouts universitarios del mercado más exigente del mundo.</div>
+    </div>
+    <div class="nx-fear-card">
+      <div class="nx-fear-label">Miedo 4</div>
+      <div class="nx-fear-title">"No quiero que sea un número más"</div>
+      <div class="nx-fear-body">Nexaplay acompaña a la familia completa, no solo al atleta. Mentoría personalizada, comunicación directa y transparente en cada etapa.</div>
+    </div>
+    <div class="nx-fear-card">
+      <div class="nx-fear-label">Miedo 5</div>
+      <div class="nx-fear-title">"¿Y si es una promesa vacía?"</div>
+      <div class="nx-fear-body">Por eso nuestro proceso de admisión es riguroso y tiene un costo. Lo bueno se gana. Si Nexaplay es difícil de entrar, es porque los resultados son reales.</div>
+    </div>
+  </div>
+
+  <div class="nx-divider"></div>
+
+  <!-- PROCESS -->
+  <div class="nx-steps">
+    <p class="nx-overline" style="text-align:center;">Cómo funciona</p>
+    <h2 class="nx-h2" style="text-align:center; margin-bottom:40px;">Tres pasos. <span>Un solo destino.</span></h2>
+
+    <div class="nx-step">
+      <div class="nx-step-num">1</div>
+      <div>
+        <div class="nx-step-title">Entrevista de Calificación</div>
+        <div class="nx-step-body">Una sesión de evaluación profunda — perfil atlético, académico y familiar. No es un trámite: es el primer filtro de excelencia. Solo avanzamos con candidatos que tienen el potencial y la familia el compromiso real.</div>
+        <span class="nx-step-badge">Inversión: USD 50</span>
+      </div>
+    </div>
+
+    <div class="nx-step">
+      <div class="nx-step-num">2</div>
+      <div>
+        <div class="nx-step-title">Programa de Posicionamiento</div>
+        <div class="nx-step-body">Construimos el perfil digital de tu hijo para los scouts de la NCAA, coordinamos visitas de evaluación en Florida y lo preparamos académicamente para los estándares universitarios estadounidenses.</div>
+      </div>
+    </div>
+
+    <div class="nx-step">
+      <div class="nx-step-num">3</div>
+      <div>
+        <div class="nx-step-title">Admisión y Acompañamiento</div>
+        <div class="nx-step-body">Gestionamos la beca, el proceso de visa, la logística de llegada y el acompañamiento continuo durante el programa. La familia siempre está informada. Tu hijo nunca está solo.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nx-divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <div class="nx-testimonials">
+    <p class="nx-overline" style="text-align:center;">Lo que dicen las familias</p>
+    <h2 class="nx-h2" style="text-align:center;">No hablamos de trofeos.<br><span>Hablamos de futuros.</span></h2>
+    <div class="nx-testi-grid">
+      <div class="nx-testi">
+        <div class="nx-testi-result">Beca completa · Universidad de Tampa</div>
+        <p class="nx-testi-quote">"Mi mayor miedo era que Mateo se quedara varado si no llegaba al profesionalismo. Hoy está en su segundo año universitario, con beca completa y más maduro de lo que jamás imaginé."</p>
+        <div class="nx-testi-author">
+          <div class="nx-avatar">RC</div>
+          <div>
+            <div class="nx-testi-name">Ricardo C.</div>
+            <div class="nx-testi-role">Padre de atleta · Bogotá, Colombia</div>
+          </div>
+        </div>
+      </div>
+      <div class="nx-testi">
+        <div class="nx-testi-result">Admisión académica · GPA 3.7</div>
+        <p class="nx-testi-quote">"Valeria no solo consiguió la beca deportiva. Está rodeada de chicos con su mismo nivel de ambición. Como madre, eso vale más que cualquier trofeo."</p>
+        <div class="nx-testi-author">
+          <div class="nx-avatar">AM</div>
+          <div>
+            <div class="nx-testi-name">Andrea M.</div>
+            <div class="nx-testi-role">Madre de atleta · Medellín, Colombia</div>
+          </div>
+        </div>
+      </div>
+      <div class="nx-testi">
+        <div class="nx-testi-result">Contratado por club profesional · Año 2</div>
+        <p class="nx-testi-quote">"El proceso con Nexaplay fue completamente transparente desde el día uno. Pagué la entrevista y entendí por qué: filtra a las familias que de verdad están listas."</p>
+        <div class="nx-testi-author">
+          <div class="nx-avatar">JP</div>
+          <div>
+            <div class="nx-testi-name">Jorge P.</div>
+            <div class="nx-testi-role">Padre de atleta · Caracas, Venezuela</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nx-divider"></div>
+
+  <!-- EXCLUSIVITY / CTA -->
+  <div class="nx-exclusive">
+    <p class="nx-overline">Solo aceptamos a los mejores</p>
+    <h2 class="nx-h2">El primer paso <span>cuesta USD 50.</span><br>El futuro de tu hijo, no tiene precio.</h2>
+    <div class="nx-exclusive-box">
+      <div class="nx-price">$50</div>
+      <div class="nx-price-label">Entrevista de Calificación · Pago único</div>
+      <ul class="nx-included">
+        <li><span class="nx-check"><i class="ti ti-check" aria-hidden="true"></i></span>Evaluación profunda del perfil atlético y académico (60 min)</li>
+        <li><span class="nx-check"><i class="ti ti-check" aria-hidden="true"></i></span>Diagnóstico honesto de elegibilidad para becas NCAA</li>
+        <li><span class="nx-check"><i class="ti ti-check" aria-hidden="true"></i></span>Hoja de ruta personalizada si el candidato califica</li>
+        <li><span class="nx-check"><i class="ti ti-check" aria-hidden="true"></i></span>Acceso al equipo Nexaplay y comunidad de familias</li>
+        <li><span class="nx-check"><i class="ti ti-check" aria-hidden="true"></i></span>Respuesta de calificación en menos de 48 horas</li>
+      </ul>
+      <div class="nx-not-for"><strong>Nexaplay no es para todos.</strong> Solo trabajamos con atletas entre 14 y 18 años que demuestren rendimiento deportivo superior y solidez académica. Si tu hijo califica, este es el paso que cambia su trayectoria.</div>
+      <button class="nx-cta-primary" style="width:100%; font-size:16px;" onclick="sendPrompt('Quiero agendar la entrevista de calificación Nexaplay por USD 50')">Agendar entrevista de calificación — USD 50</button>
+      <p class="nx-cta-note" style="margin-top:14px;">Cupos limitados por mes · Proceso 100% confidencial</p>
+    </div>
+  </div>
+
+  <!-- FOOTER CTA -->
+  <div class="nx-footer-cta">
+    <p class="nx-overline">Nexaplay · International Student-Athlete Program</p>
+    <h2 class="nx-h2">El talento es el punto de partida.<br><span>Nosotros somos el camino.</span></h2>
+    <p class="nx-body" style="max-width:440px; margin: 0 auto 32px;">Florida te espera. Los scouts están mirando. La pregunta no es si tu hijo puede llegar — es si va a tener la oportunidad correcta para demostrarlo.</p>
+    <button class="nx-cta-primary" onclick="sendPrompt('Quiero empezar con la entrevista Nexaplay')">Empezar ahora</button>
+  </div>
+</div>
